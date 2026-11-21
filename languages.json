@@ -1,151 +1,181 @@
 [
  {
   "code": "en",
+  "ogLocale": "en_US",
   "name": "English",
   "rtl": false
  },
  {
   "code": "tr",
+  "ogLocale": "tr_TR",
   "name": "Türkçe",
   "rtl": false
  },
  {
   "code": "de",
+  "ogLocale": "de_DE",
   "name": "Deutsch",
   "rtl": false
  },
  {
   "code": "fr",
+  "ogLocale": "fr_FR",
   "name": "Français",
   "rtl": false
  },
  {
   "code": "es",
+  "ogLocale": "es_ES",
   "name": "Español",
   "rtl": false
  },
  {
   "code": "it",
+  "ogLocale": "it_IT",
   "name": "Italiano",
   "rtl": false
  },
  {
   "code": "pt",
+  "ogLocale": "pt_PT",
   "name": "Português",
   "rtl": false
  },
  {
   "code": "pt-BR",
+  "ogLocale": "pt_BR",
   "name": "Português (Brasil)",
   "rtl": false
  },
  {
   "code": "nl",
+  "ogLocale": "nl_NL",
   "name": "Nederlands",
   "rtl": false
  },
  {
   "code": "sv",
+  "ogLocale": "sv_SE",
   "name": "Svenska",
   "rtl": false
  },
  {
   "code": "da",
+  "ogLocale": "da_DK",
   "name": "Dansk",
   "rtl": false
  },
  {
   "code": "nb",
+  "ogLocale": "nb_NO",
   "name": "Norsk bokmål",
   "rtl": false
  },
  {
   "code": "fi",
+  "ogLocale": "fi_FI",
   "name": "Suomi",
   "rtl": false
  },
  {
   "code": "pl",
+  "ogLocale": "pl_PL",
   "name": "Polski",
   "rtl": false
  },
  {
   "code": "cs",
+  "ogLocale": "cs_CZ",
   "name": "Čeština",
   "rtl": false
  },
  {
   "code": "sk",
+  "ogLocale": "sk_SK",
   "name": "Slovenčina",
   "rtl": false
  },
  {
   "code": "hu",
+  "ogLocale": "hu_HU",
   "name": "Magyar",
   "rtl": false
  },
  {
   "code": "ro",
+  "ogLocale": "ro_RO",
   "name": "Română",
   "rtl": false
  },
  {
   "code": "el",
+  "ogLocale": "el_GR",
   "name": "Ελληνικά",
   "rtl": false
  },
  {
   "code": "ru",
+  "ogLocale": "ru_RU",
   "name": "Русский",
   "rtl": false
  },
  {
   "code": "uk",
+  "ogLocale": "uk_UA",
   "name": "Українська",
   "rtl": false
  },
  {
   "code": "bg",
+  "ogLocale": "bg_BG",
   "name": "Български",
   "rtl": false
  },
  {
   "code": "ar",
+  "ogLocale": "ar_SA",
   "name": "العربية",
   "rtl": true
  },
  {
   "code": "he",
+  "ogLocale": "he_IL",
   "name": "עברית",
   "rtl": true
  },
  {
   "code": "fa",
+  "ogLocale": "fa_IR",
   "name": "فارسی",
   "rtl": true
  },
  {
   "code": "hi",
+  "ogLocale": "hi_IN",
   "name": "हिन्दी",
   "rtl": false
  },
  {
   "code": "bn",
+  "ogLocale": "bn_BD",
   "name": "বাংলা",
   "rtl": false
  },
  {
   "code": "zh-CN",
+  "ogLocale": "zh_CN",
   "name": "简体中文",
   "rtl": false
  },
  {
   "code": "ja",
+  "ogLocale": "ja_JP",
   "name": "日本語",
   "rtl": false
  },
  {
   "code": "ko",
+  "ogLocale": "ko_KR",
   "name": "한국어",
   "rtl": false
  }

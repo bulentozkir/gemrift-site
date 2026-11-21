@@ -1,7 +1,10 @@
 (() => {
   const canvas = document.getElementById("milo-canvas");
   const ctx = canvas?.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) {
+    console.warn("Milo illustration: 2D canvas is unavailable. Showing the static artwork.");
+    return;
+  }
 
   const stage = canvas.closest(".milo-playground");
   const counter = stage.querySelector("#milo-gem-counter");

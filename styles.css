@@ -406,7 +406,7 @@ kbd { padding: .125rem .375rem; border: 1px solid var(--control-line); border-ra
 .gameplay { border-block-start: 1px solid var(--line); }
 .gameplay-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 .gameplay-main, .gameplay-side figure { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
-.gameplay-main { inline-size: 100%; padding: 0; text-align: start; transition: background-color var(--feedback); }
+.gameplay-main { display: block; inline-size: 100%; padding: 0; text-align: start; transition: background-color var(--feedback); }
 .gameplay-main:hover { background: var(--surface-active); }
 .gameplay-main img, .gameplay-side img { inline-size: 100%; border-start-start-radius: calc(var(--radius) - 1px); border-start-end-radius: calc(var(--radius) - 1px); }
 .media-preview { position: relative; display: block; }
@@ -469,6 +469,21 @@ dialog::backdrop { background: #091117d9; }
 dialog video { display: block; inline-size: 100%; block-size: auto; max-block-size: 65vh; object-fit: contain; background: #091117; }
 dialog p { margin-block-start: .75rem; color: var(--body); font-size: .875rem; }
 dialog a { text-decoration: underline; text-underline-offset: .18em; }
+
+.watch-page { max-inline-size: 60rem; padding-block-start: clamp(2rem, 6vw, 4rem); }
+.watch-page h1 { font-size: clamp(2.25rem, 5vw, 4rem); text-wrap: wrap; margin-block-end: 1.25rem; }
+.watch-player {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  max-block-size: 65vh;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #091117;
+}
+.watch-description { margin-block-start: 1rem; color: var(--body); }
 
 /* Support, legal and recovery pages */
 .legal-page { padding-block-start: clamp(2rem, 6vw, 5rem); }

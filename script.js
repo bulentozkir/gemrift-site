@@ -48,7 +48,7 @@ if (navToggle && siteNav) {
 
 const dialog = document.getElementById("gameplay-dialog");
 
-if (dialog) {
+if (dialog && typeof dialog.showModal === "function") {
   const video = dialog.querySelector("video");
   const closeButton = dialog.querySelector(".close-dialog");
   const errorMessage = document.getElementById("video-error");
@@ -56,7 +56,9 @@ if (dialog) {
 
   document.querySelectorAll("[data-watch]").forEach((button) => {
     button.setAttribute("aria-haspopup", "dialog");
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
       trigger = button;
       errorMessage.hidden = true;
       dialog.showModal();

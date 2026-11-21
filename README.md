@@ -46,8 +46,16 @@ The bestiary describes the current campaign, not unsupported biome promises.
 
 ## Preview locally
 
-Run `python -m http.server 8080` from this directory, then visit
-http://localhost:8080. No package installation or build step is needed.
+Build and serve the same static files GitHub Pages publishes. The build needs
+only Python 3.9+ and its standard library:
+
+```powershell
+python scripts\build.py
+python -m http.server --bind 127.0.0.1 --directory _site 8080
+```
+
+Visit http://localhost:8080 or try http://localhost:8080/de/. Run
+`python -m unittest discover -s scripts` to verify the published pages and sitemap.
 
 ## Publish on GitHub Pages
 
@@ -57,33 +65,33 @@ http://localhost:8080. No package installation or build step is needed.
 3. Run the **Deploy Gemrift to GitHub Pages** workflow, or push a new commit.
 4. The public site will be at https://bulentozkir.github.io/gemrift-site/.
 
-The workflow publishes only the HTML (including `404.html`), CSS, JavaScript,
-`i18n`, web app manifest (`site.webmanifest`), SEO metadata (`robots.txt`,
-`sitemap.xml`), and `assets` directory. Earlier external MP4 solution recordings
+The workflow builds published HTML (including `404.html`), CSS, JavaScript,
+the web app manifest, search metadata, and local media into `_site/`.
+Earlier external MP4 solution recordings
 were retired when Gemrift switched to bundled, offline in-engine JSON resolution
 playback. The optimized gameplay clip and authentic captures are included in
 `assets`.
 
 ## Search and sharing
 
-The site publishes `robots.txt`, `sitemap.xml`, `site.webmanifest`, and a
-`noindex` `404.html` from the repository root:
+- **Multilingual indexing:** The build renders all five pages in 30 languages,
+  including titles, descriptions, content, and structured data. Each page has
+  a self-referencing canonical and reciprocal `hreflang` links. English keeps
+  the existing URLs; other languages use directories such as `/de/` and
+  `/pt-br/`. Legacy `?lang=de` links forward in the browser to the new URL.
+- **Video and images:** The trailer has a [watch page](./gameplay.html) with a
+  visible native player and `VideoObject` structured data. The generated
+  sitemap lists canonical pages, gameplay images, and the trailer watch URLs.
+  The 404 page is not indexed and is not in the sitemap.
+- **After publishing:** Submit the
+  [sitemap](https://bulentozkir.github.io/gemrift-site/sitemap.xml) in Google
+  Search Console. Inspect the homepage, a translated URL, and the trailer
+  watch page to confirm how Google crawls them.
 
-- **Multilingual indexing (`hreflang`):** All four indexable pages declare
-  `<link rel="alternate" hreflang="...">` for all 30 supported languages plus
-  `x-default`, `i18n.js` maintains self-referencing canonicals and `og:locale`
-  for `?lang=<code>` URLs, and `sitemap.xml` lists all 120 localized URLs along
-  with Google Image and Video sitemap extensions.
-- **Structured data & rich previews:** `index.html` publishes a Schema.org
-  `@graph` (`WebSite`, `Person`, `VideoGame` / `SoftwareApplication`,
-  `VideoObject`, and `FAQPage`), while `support.html`, `privacy.html`, and
-  `copyright.html` publish `ContactPage` / `WebPage` and `BreadcrumbList`
-  schemas alongside full Open Graph, Twitter Card, and 48×48 / 180×180 /
-  192×192 / 512×512 / SVG icons.
-
-When the public Pages URL or set of published pages changes, update
-`sitemap.xml`, `robots.txt`, and the canonical, `hreflang`, and social URLs in
-the HTML head.
+Edit the root HTML templates, `languages.json`, and the `i18n` catalogs rather
+than `_site/`. If the public URL changes, update `SITE_URL` in
+[the build script](./scripts/build.py), `robots.txt`, and the public URLs in
+the root HTML templates.
 
 ## Content and accessibility
 
@@ -96,7 +104,8 @@ the HTML head.
 - The video dialog supports keyboard dismissal and native playback controls.
 - The site is translated into the same 30 languages as the game. Strings live in
   `i18n/<code>.json` (keys from `i18n/en.json`), languages in `languages.json`, and
-  pages use `data-i18n` attributes. Pick a language in the header or use `?lang=de`.
+  pages use `data-i18n` attributes. Pick a language in the header or share
+  its localized URL directly.
 - On phones and tablets, use the header menu to reach all sections. The
   language and theme controls remain available with the menu closed.
 - The game-matched dark cave theme is the default; a light stone-and-copper

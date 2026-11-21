@@ -27,12 +27,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare public files
         run: |
-          mkdir _site
-          cp *.html *.js *.json *.webmanifest styles.css _site/
-          cp *.txt *.xml _site/
-          cp -r assets _site/assets
-          cp -r i18n _site/i18n
-          touch _site/.nojekyll
+          python3 -m unittest discover -s scripts
+          python3 scripts/build.py
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
