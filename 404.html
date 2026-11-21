@@ -5,40 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <meta name="description" content="Page not found — return to Gemrift and Milo Coppercap's 215 underground cave puzzle maps.">
-  <meta name="theme-color" content="#0b1a24">
+  <meta name="theme-color" content="#101a20">
   <title>Page Not Found — Gemrift</title>
-  <link rel="icon" href="/gemrift-site/assets/favicon-48.png" sizes="48x48" type="image/png">
-  <link rel="icon" href="/gemrift-site/assets/gem.svg" sizes="any" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/gemrift-site/assets/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href="/gemrift-site/site.webmanifest">
+  <base id="site-base" href="/gemrift-site/">
   <script>
     (() => {
+      if (!location.pathname.startsWith("/gemrift-site/")) document.getElementById("site-base").href = "/";
       const param = new URLSearchParams(window.location.search).get("scoutTheme");
       const theme = param === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="/gemrift-site/styles.css">
+  <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/gem.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="/gemrift-site/" aria-label="Gemrift home"><img src="/gemrift-site/assets/gem.svg" width="30" height="32" alt="">gemrift<span class="wordmark-dot">.</span></a>
+  <header class="site-header simple-header">
+    <a class="wordmark" href="./" aria-label="Gemrift home"><img src="assets/gem.svg" width="24" height="26" alt="">Gemrift</a>
     <div class="header-actions">
-      <a class="button button-small" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US"><span class="ms-icon" aria-hidden="true">⊞</span> Install App <span aria-hidden="true">↗</span></a>
+      <button type="button" class="icon-button theme-toggle" aria-label="Switch color theme"></button>
     </div>
   </header>
 
   <main id="main" class="legal-page section-width">
-    <div class="legal-card">
-      <p class="eyebrow"><span class="status-dot"></span> 404 / UNCHARTED TUNNEL</p>
-      <h1>Cave Not Found</h1>
-      <p class="legal-meta">This tunnel leads to solid steel wall.</p>
-      <p>The page you requested could not be found. Return to the surface to explore <strong>Gemrift</strong> and Milo Coppercap's 215 hand-crafted cave puzzle maps.</p>
+    <article class="legal-card error-card">
+      <p class="eyebrow">404 / Uncharted tunnel</p>
+      <h1>Cave not found</h1>
+      <p>This tunnel is a dead end. Head back to the surface to find the game, or contact support if a link brought you here.</p>
       <div class="legal-actions">
-        <a class="button" href="/gemrift-site/">Return to Gemrift Home</a>
-        <a class="button button-outline" href="/gemrift-site/support.html">Contact Support</a>
+        <a class="button" href="./">Return to Gemrift</a>
+        <a class="button button-outline" href="support.html">Contact support</a>
       </div>
-    </div>
+    </article>
   </main>
+  <footer class="site-footer section-width">
+    <p>© 2026 Bulent Ozkir</p>
+    <div class="footer-links">
+      <a class="text-link" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Microsoft Store</a>
+      <a class="text-link" href="privacy.html">Privacy</a>
+      <a class="text-link" href="copyright.html">Copyright</a>
+    </div>
+  </footer>
 </body>
 </html>

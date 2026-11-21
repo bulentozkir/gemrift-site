@@ -2,10 +2,11 @@
 
 A responsive, dependency-free showcase for Gemrift, featuring authentic in-game
 character captures, real gameplay screenshots, and a locally hosted gameplay video.
-Current gameplay leads the page: brilliant-cut gold crystals, cracked slate
-boulders, X-braced steel walls, embossed toolbar controls, and a unified raised
-HUD display box for gems, time, and score. The page uses the game's navy cave
-floor, slate steel, copper earth, and gold crystal palette.
+The site is laid out like a cave survey, with X-braced steel markers, a
+slate-and-copper palette, and gold reserved for key actions. An in-game close-up
+leads the page; the gameplay section shows the full HUD and mini map. The
+redesign follows [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
+(CC BY 4.0).
 
 ## Current game experience
 
@@ -86,15 +87,18 @@ the HTML head.
 
 ## Content and accessibility
 
-- Character images are captured from the recorded explorer, not redrawn mascots
-  or a claim that additional playable characters exist.
-- The interactive Milo animation is labeled as an illustration, not gameplay.
+- Milo’s portrait and the bestiary plates are illustrations. The in-game
+  sprite, pose sheet, cave screenshots, and clip show the actual Windows game.
+- Milo’s cave cutaway is still until you choose a move or select **Play all**.
+  Playback stops drawing when the canvas is off-screen or the tab is hidden.
+  With reduced motion enabled, the manual controls show static poses instead.
 - Download and trial links use the same official [Microsoft Store listing](https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&gl=US) in every language.
 - The video dialog supports keyboard dismissal and native playback controls.
 - The site is translated into the same 30 languages as the game. Strings live in
   `i18n/<code>.json` (keys from `i18n/en.json`), languages in `languages.json`, and
   pages use `data-i18n` attributes. Pick a language in the header or use `?lang=de`.
-- Layouts adapt to mobile; animations respect reduced-motion preferences.
+- On phones and tablets, use the header menu to reach all sections. The
+  language and theme controls remain available with the menu closed.
 - The game-matched dark cave theme is the default; a light stone-and-copper
   theme is available in the header.
   For a fixed preview, append `?scoutTheme=light` or `?scoutTheme=dark`.

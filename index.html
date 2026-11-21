@@ -7,7 +7,7 @@
   <meta name="author" content="Bulent Ozkir">
   <meta name="application-name" content="Gemrift">
   <meta data-i18n-attr="content:k001" name="description" content="Meet Gemrift: join Milo Coppercap across 215 underground cave maps. Dig, collect gems, run, and push boulders! Try free for 1 day on the Microsoft Store.">
-  <meta name="theme-color" content="#0b1a24">
+  <meta name="theme-color" content="#101a20">
   <link rel="canonical" href="https://bulentozkir.github.io/gemrift-site/">
   <link rel="alternate" hreflang="x-default" href="https://bulentozkir.github.io/gemrift-site/">
   <link rel="alternate" hreflang="en" href="https://bulentozkir.github.io/gemrift-site/">
@@ -189,7 +189,6 @@
   <link rel="icon" href="assets/gem.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/gameplay-cavern.jpg" as="image" fetchpriority="high">
   <script>
     (() => {
       const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -200,72 +199,67 @@
   <link rel="stylesheet" href="styles.css">
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="milo.js" defer></script>
 </head>
 <body>
   <a data-i18n="k024" class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a data-i18n-attr="aria-label:k004" class="wordmark" href="./" aria-label="Gemrift home"><img src="assets/gem.svg" width="30" height="32" alt="">gemrift<span class="wordmark-dot">.</span></a>
-    <nav data-i18n-attr="aria-label:k005" aria-label="Main navigation">
-      <a data-i18n="k025" href="#milo-stage">Milo Live</a>
-      <a data-i18n="k026" href="#discover">The Game</a>
+    <a data-i18n-attr="aria-label:k004" class="wordmark" href="./" aria-label="Gemrift home"><img src="assets/gem.svg" width="24" height="26" alt="">Gemrift</a>
+    <button data-i18n-attr="aria-label:k005" class="icon-button nav-toggle" type="button" aria-label="Main navigation" aria-controls="site-nav" aria-expanded="false" hidden></button>
+    <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:k005" aria-label="Main navigation">
+      <a data-i18n="k145" href="#milo-stage">Milo in action</a>
+      <a data-i18n="k026" href="#discover">The game</a>
       <a data-i18n="k027" href="#characters">Characters</a>
-      <a data-i18n="k028" href="#edition">215 Caves &amp; Trial</a>
+      <a data-i18n="k028" href="#edition">Caves &amp; trial</a>
       <a data-i18n="k029" href="#gameplay">Gameplay</a>
       <a data-i18n="k030" href="support.html">Support</a>
+      <a data-i18n="k133" class="nav-store" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Microsoft Store</a>
     </nav>
     <div class="header-actions">
-      <select class="lang-select" id="lang-select" aria-label="Language"></select>
-      <button data-i18n-attr="aria-label:k006,title:k006" class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><span aria-hidden="true">◐</span></button>
-      <a data-i18n="k031" class="button button-small" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US"><span class="ms-icon" aria-hidden="true">⊞</span> Install App <span aria-hidden="true">↗</span></a>
+      <select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option></select>
+      <button data-i18n-attr="aria-label:k006" class="icon-button theme-toggle" type="button" aria-label="Switch color theme"></button>
+      <a data-i18n="k133" class="button button-outline header-store" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Microsoft Store</a>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero section-width" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p data-i18n="k040" class="eyebrow"><span class="status-dot"></span> GEMRIFT / 215 CAVE MAPS &bull; 1-DAY FREE TRIAL</p>
-        <h1 data-i18n="k041" id="hero-title">Dig deep.<br>Think fast.<br><em>Find your way.</em></h1>
-        <p data-i18n="k042" class="hero-description">Join <strong>Milo Coppercap</strong> underground where stone rests above, treasure glimmers below, and trouble is one move away. Carve through <strong>215 hand-crafted cave maps</strong>, outsmart cave creatures and falling boulders, and race to the exit portal.</p>
-        <div data-i18n="k043" class="hero-pills">
-          <span class="hero-pill">✦ 1-Day Free Trial</span>
-          <span class="hero-pill">✦ Paid Full Version After Trial</span>
-          <span class="hero-pill">✦ 215 Cave Maps</span>
-          <span class="hero-pill">✦ 5 Difficulty Tiers</span>
-        </div>
+        <p data-i18n="k040" class="eyebrow">Cave puzzle adventure</p>
+        <h1 data-i18n="k041" id="hero-title">Find your way through <em>215 caves</em></h1>
+        <p data-i18n="k042" class="hero-description">Dig with Milo Coppercap, collect enough gems to open the exit, and stay one move ahead of falling boulders and cave creatures.</p>
         <div class="hero-actions">
-          <a data-i18n="k044" class="button" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US"><span class="ms-icon" aria-hidden="true">⊞</span> Install from Microsoft Store <span aria-hidden="true">↗</span></a>
-          <button data-i18n="k045" class="button button-outline" type="button" data-watch><span class="play-icon" aria-hidden="true">▶</span> Watch gameplay <span aria-hidden="true">↗</span></button>
+          <a data-i18n="k044" class="button has-store" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Get Gemrift</a>
+          <button data-i18n="k045" class="button button-outline has-play" type="button" data-watch>Watch gameplay</button>
         </div>
-        <div data-i18n="k046" class="hero-footnote"><span class="tiny-gem" aria-hidden="true">◆</span> Try Gemrift free for 1 day on the Microsoft Store, then unlock the paid full version with all 215 cave maps. <span class="hero-gems" aria-hidden="true">✦ ✦ ✦</span></div>
+        <p class="hero-platform"><bdi>Windows 10 &amp; 11</bdi></p>
       </div>
-      <div class="hero-art">
-        <div data-i18n="k047" class="cave-frame-heading"><span class="status-dot"></span><span>Game</span><span>HASTY ALLOTMENT PLAZA / 215</span></div>
-        <img data-i18n-attr="alt:k010" class="cave-hero" src="assets/gameplay-cavern.jpg" alt="Gemrift — Hasty Allotment Plaza; Gems / Time / Score" width="1920" height="1080" fetchpriority="high" decoding="async">
-        <div class="cave-frame-footer"><span><img src="assets/gem.svg" width="20" height="22" alt=""> HASTY ALLOTMENT PLAZA</span><button data-i18n="k048" data-i18n-attr="aria-label:k011" type="button" data-watch aria-label="Play cave gameplay">▶ PLAY FOOTAGE</button></div>
-      </div>
+      <figure class="hero-art">
+        <img data-i18n-attr="alt:k014" class="cave-hero" src="assets/explorer-scene.jpg" alt="Milo Coppercap — Hasty Allotment Plaza" width="900" height="500" fetchpriority="high" decoding="async">
+        <figcaption class="hero-caption"><span data-i18n="k029">Gameplay</span><strong><bdi>Hasty Allotment Plaza</bdi></strong><bdi class="figure-index">01 / 215</bdi></figcaption>
+      </figure>
+      <ul data-i18n="k043" class="hero-facts" role="list">
+        <li>215 hand-crafted caves</li><li>5 difficulty levels</li><li>1-day free trial</li>
+      </ul>
     </section>
 
-    <div data-i18n-attr="aria-label:k012" class="ticker" aria-label="Milo Coppercap. 215 Cave Maps. 1-Day Free Trial on Microsoft Store.">
-      <div data-i18n="k049" class="section-width ticker-inner"><span>MEET MILO COPPERCAP</span><b aria-hidden="true">✦</b><span>215 HAND-CRAFTED CAVE MAPS</span><b aria-hidden="true">✦</b><span>1-DAY FREE TRIAL ON MICROSOFT STORE</span><b aria-hidden="true">✦</b><span>DIG &bull; COLLECT &bull; RUN &bull; PUSH</span><b aria-hidden="true">✦</b><span>MEET MILO COPPERCAP</span><b aria-hidden="true">✦</b><span>215 HAND-CRAFTED CAVE MAPS</span><b aria-hidden="true">✦</b><span>1-DAY FREE TRIAL ON MICROSOFT STORE</span><b aria-hidden="true">✦</b><span>DIG &bull; COLLECT &bull; RUN &bull; PUSH</span><b aria-hidden="true">✦</b></div>
-    </div>
-
-    <section class="section-width discover section-padding fade-section" id="discover" aria-labelledby="discover-title">
+    <section class="section-width discover section-padding" id="discover" aria-labelledby="discover-title" tabindex="-1">
       <div class="section-heading">
-        <div><p data-i18n="k050" class="eyebrow">01 / BENEATH THE SURFACE</p><h2 data-i18n="k051" id="discover-title">Simple idea.<br><em>215 deeper possibilities.</em></h2></div>
-        <p data-i18n="k052">Every cave in Gemrift is a living puzzle box of earth, gravity, gems, and creatures.<br>Try the game free for 1 day, then unlock the paid full version to conquer all 215 caves.</p>
+        <div><p data-i18n="k050" class="eyebrow">01 / The game</p><h2 data-i18n="k051" id="discover-title">How the caves work</h2></div>
+        <p data-i18n="k052">Every cave is a puzzle made of earth, gravity, gems, and creatures. Think about what will fall before you dig.</p>
       </div>
       <div class="feature-grid">
-        <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon" aria-hidden="true">◇</div><h3 data-i18n="k053">Chase the sparkle</h3><p data-i18n="k054">Junior and Senior: the exit opens when you have collected the cave&#x27;s gem goal. Principal, Expert and Distinguished: the exit opens only when you have collected every gem that can be collected in the cave.</p><span data-i18n="k055" class="feature-tag">COLLECT &amp; ESCAPE</span></article>
-        <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon" aria-hidden="true">↳</div><h3 data-i18n="k056">Master cave physics</h3><p data-i18n="k057">Unsupported boulders tumble and roll. Push heavy stones into place or drop them onto patrolling creatures to trigger chain reactions.</p><span data-i18n="k058" class="feature-tag">WITS OVER BRUTE FORCE</span></article>
-        <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon" aria-hidden="true">✳</div><h3 data-i18n="k059">215 caves &amp; 5 tiers</h3><p data-i18n="k060">Junior / Senior / Principal / Expert / Distinguished. Pace and time settings vary; enemy counts, types, starting positions and source cave layouts stay unchanged.</p><span data-i18n="k061" class="feature-tag">1-DAY FREE TRIAL + FULL EDITION</span></article>
+        <article class="feature-card"><span class="feature-number" aria-hidden="true">01</span><div><h3 data-i18n="k053">Collect gems to open the exit</h3><p data-i18n="k054">Junior and Senior: the exit opens when you have collected the cave&#x27;s gem goal. Principal, Expert and Distinguished: the exit opens only when you have collected every gem that can be collected in the cave.</p></div></article>
+        <article class="feature-card"><span class="feature-number" aria-hidden="true">02</span><div><h3 data-i18n="k056">Use gravity to your advantage</h3><p data-i18n="k057">Unsupported boulders tumble and roll. Push heavy stones into place or drop them onto patrolling creatures to trigger chain reactions.</p></div></article>
+        <article class="feature-card"><span class="feature-number" aria-hidden="true">03</span><div><h3 data-i18n="k059">215 caves, five difficulty levels</h3><p data-i18n="k060">Junior / Senior / Principal / Expert / Distinguished. Pace and time settings vary; enemy counts, types, starting positions and source cave layouts stay unchanged.</p></div></article>
       </div>
     </section>
 
-    <section class="section-width section-padding experience-section fade-section" id="experience" aria-labelledby="experience-title">
+    <section class="section-width section-padding experience-section" id="experience" aria-labelledby="experience-title">
       <div class="section-heading">
         <div>
-          <p data-i18n="ux.eyebrow" class="eyebrow">02 / Game</p>
-          <h2 data-i18n="ux.title" id="experience-title">Your cave.<br><em>Your pace.</em></h2>
+          <p data-i18n="ux.eyebrow" class="eyebrow">02 / Controls &amp; settings</p>
+          <h2 data-i18n="ux.title" id="experience-title">Explore at your own pace</h2>
         </div>
       </div>
       <div class="experience-grid">
@@ -303,249 +297,183 @@
       </details>
     </section>
 
-    <section class="milo-playground section-width" id="milo-stage" aria-labelledby="milo-stage-title">
+    <section class="milo-playground section-width" id="milo-stage" aria-labelledby="milo-stage-title" tabindex="-1">
       <div class="milo-stage-shell">
         <div class="milo-stage-topbar">
-          <div class="milo-stage-identity">
-            <img data-i18n-attr="alt:k007" class="milo-mini-avatar" src="assets/milo-coppercap-sprite.svg" width="38" height="38" alt="Milo Coppercap sprite">
-            <div>
-              <span data-i18n="k032" class="milo-badge-label"><span class="status-dot"></span> MILO — COPPERCAP / LIVE CAVE PLAYGROUND</span>
-              <h2 data-i18n="k033" id="milo-stage-title" class="milo-stage-heading">Digging, Collecting, Running &amp; Pushing — <em>Having Real Fun!</em></h2>
-            </div>
-          </div>
-          <div class="milo-live-telemetry" aria-live="polite">
-            <span class="telemetry-pill"><strong id="milo-action-readout">PARTY IN THE CAVE!</strong></span>
-            <span class="telemetry-pill telemetry-gems">♦ <span data-i18n="ux.gems">Gems</span>: <strong id="milo-gem-counter">0</strong></span>
-          </div>
+          <h2 data-i18n="k145" id="milo-stage-title">Milo in action</h2>
+          <p class="milo-tally"><img src="assets/gem.svg" alt="" width="16" height="18"> <span data-i18n="ux.gems">Gems</span> <strong id="milo-gem-counter">0</strong></p>
         </div>
         <div class="milo-canvas-wrap">
-          <canvas data-i18n-attr="aria-label:k008" id="milo-canvas" width="1140" height="270" aria-label="Animated Milo Coppercap happily digging earth, collecting sparkling gems, running across the cavern, and pushing heavy boulders"></canvas>
+          <img class="milo-still" src="assets/milo-coppercap-sprite.svg" width="96" height="96" alt="">
+          <canvas id="milo-canvas" width="960" height="240" aria-hidden="true" hidden></canvas>
         </div>
-        <div data-i18n-attr="aria-label:k009" class="milo-stage-controls" role="toolbar" aria-label="Choose Milo Coppercap's cave action">
-          <span data-i18n="k034" class="controls-prompt">Pick Milo's move or let him go wild:</span>
+        <div class="milo-stage-controls">
+          <p data-i18n="ux.animationNote" class="animation-note">Illustration, not gameplay</p>
           <div class="milo-btn-group">
-            <button data-i18n="k035" type="button" class="milo-action-btn active" data-milo-mode="auto" aria-pressed="true">🎉 All-Out Fun Loop</button>
-            <button data-i18n="k036" type="button" class="milo-action-btn" data-milo-mode="dig" aria-pressed="false">⛏️ Digging</button>
-            <button data-i18n="k037" type="button" class="milo-action-btn" data-milo-mode="collect" aria-pressed="false">💎 Collecting</button>
-            <button data-i18n="k038" type="button" class="milo-action-btn" data-milo-mode="run" aria-pressed="false">🏃 Running</button>
-            <button data-i18n="k039" type="button" class="milo-action-btn" data-milo-mode="push" aria-pressed="false">🪨 Pushing</button>
+            <button data-i18n="k036" type="button" class="milo-action-btn" data-milo-mode="dig" disabled>Dig</button>
+            <button data-i18n="k037" type="button" class="milo-action-btn" data-milo-mode="collect" disabled>Collect</button>
+            <button data-i18n="k038" type="button" class="milo-action-btn" data-milo-mode="run" disabled>Run</button>
+            <button data-i18n="k039" type="button" class="milo-action-btn" data-milo-mode="push" disabled>Push</button>
+            <button type="button" class="milo-action-btn milo-playback has-play" data-milo-mode="auto" data-i18n="k035" hidden>Play all</button>
           </div>
+          <span id="milo-action-readout" class="visually-hidden" role="status"></span>
         </div>
-        <p data-i18n="ux.animationNote" class="animation-note">Animated illustration — watch the video for actual gameplay.</p>
       </div>
     </section>
 
-    <section class="character-section fade-section" id="characters" aria-labelledby="character-title">
+    <section class="character-section section-padding" id="characters" aria-labelledby="character-title" tabindex="-1">
       <div class="section-width">
         <div class="section-heading">
           <div>
-            <p data-i18n="k062" class="eyebrow">03 / MEET THE GAME CHARACTERS</p>
-            <h2 data-i18n="k063" id="character-title">Milo Coppercap &amp;<br><em>the denizens of the rift.</em></h2>
+            <p data-i18n="k062" class="eyebrow">03 / Characters</p>
+            <h2 data-i18n="k063" id="character-title">Milo and the creatures below</h2>
           </div>
-          <p data-i18n="k064">Firefly · Butterfly · Amoeba</p>
         </div>
 
-        <!-- HERO CHARACTER: MILO COPPERCAP -->
         <div class="character-layout">
-          <div class="character-portrait">
-            <span data-i18n="k065" class="portrait-index">HERO MINER / MILO COPPERCAP &mdash; "DIG SMART. SHINE BRIGHT."</span>
-            <div class="milo-portrait-grid">
-              <div class="milo-svg-showcase">
-                <img data-i18n-attr="alt:k013" src="assets/milo-coppercap-portrait.svg" alt="Official vector portrait of Milo Coppercap wearing his copper helmet with a turquoise gem headlamp, bushy brown beard, teal tunic, and steel pickaxe" width="384" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="milo-ingame-showcase">
-                <img data-i18n-attr="alt:k014" src="assets/explorer-scene.jpg" alt="Milo Coppercap — Hasty Allotment Plaza" width="900" height="500" loading="lazy" decoding="async">
-                <img data-i18n-attr="alt:k015" class="milo-poses-strip" src="assets/milo-poses.png" alt="Milo Coppercap in-game animation states: Idle, Walk, Dig, Push, Collect, Swim, Win, and Hurt" width="760" height="240" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="sprite-detail">
-              <img data-i18n-attr="alt:k016" src="assets/milo-coppercap-sprite.svg" width="84" height="84" alt="Milo Coppercap compact game sprite" loading="lazy" decoding="async">
-              <img data-i18n-attr="alt:k017" class="pixel-sprite" src="assets/explorer-ingame.png" width="58" height="84" alt="Close-up of the in-game explorer sprite" loading="lazy" decoding="async">
-              <span data-i18n="k066"><strong>MILO COPPERCAP</strong><br>COPPER HELMET &bull; GEM HEADLAMP &bull; CURLED MUSTACHE &bull; PICKAXE</span>
-            </div>
-          </div>
-
           <div class="character-copy">
-            <p data-i18n="k067" class="eyebrow">PROTAGONIST / THE CAVE TINKERER</p>
+            <p data-i18n="k067" class="eyebrow">The cave tinkerer</p>
             <h3 data-i18n="k068">Milo Coppercap</h3>
-            <p data-i18n="k069" class="character-tagline">"Dig smart. Shine bright."</p>
             <p data-i18n="k070">A warm-hearted cave tinkerer with a riveted copper helmet, a luminous turquoise gem headlamp, a curled brown mustache, teal miner shirt, and honey-gold harness straps. Milo pockets bright discoveries and trusts clever digging more than brute force.</p>
             <p data-i18n="k071">Move ↑↓←→ / WASD | Snap Space + ↑↓←→ | Pause / resume P | Restart R | F11 fullscreen | Esc: maximized window</p>
-            <div data-i18n="k072" class="character-traits"><span>⛏️ Digging Earth</span>
-              <span>💎 Collecting Gems</span>
-              <span>🏃 Running Paths</span>
-              <span>🪨 Pushing Boulders</span>
-              <span>Snap / dig</span>
-              <span>🎉 Victory Celebrations</span></div>
-            <p data-i18n="k073" class="artwork-note">Featuring Gemrift's official Milo Coppercap character art, procedural animation rig, and live in-game captures.</p>
+          </div>
+          <div class="character-portrait">
+            <figure class="portrait-plate">
+              <div class="portrait-art">
+                <img data-i18n-attr="alt:k013" src="assets/milo-coppercap-portrait.svg" alt="Illustration of Milo in a copper helmet, gem headlamp, and teal tunic, holding a pickaxe" width="384" height="450" loading="lazy" decoding="async">
+                <img data-i18n-attr="alt:k017" src="assets/explorer-ingame.png" alt="Close-up of the in-game explorer sprite" width="232" height="336" loading="lazy" decoding="async">
+              </div>
+              <figcaption data-i18n="k073">Milo’s character art and in-game sprite</figcaption>
+            </figure>
+            <figure class="pose-sheet">
+              <div class="pose-sheet-panes" aria-hidden="true">
+                <div><img src="assets/milo-poses.png" alt="" width="1520" height="480" loading="lazy" decoding="async"></div>
+                <div><img src="assets/milo-poses.png" alt="" width="1520" height="480" loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption data-i18n="k015">Milo’s in-game poses: idle, walk, dig, push, collect, swim, win, and hurt</figcaption>
+            </figure>
           </div>
         </div>
 
-        <!-- CAVE CREATURES & BIOME DENIZENS -->
         <div class="creatures-header">
           <div>
-            <p data-i18n="k074" class="eyebrow">UNDERGROUND BESTIARY / CAVE CREATURES &amp; HAZARDS</p>
-            <h3 data-i18n="k075">Friends to outsmart. <em>Foes to turn into treasure.</em></h3>
+            <h3 data-i18n="k074">Cave bestiary</h3>
           </div>
-          <p data-i18n="k076">Every creature in Gemrift follows deterministic rules you can read at a glance—and many reward a well-timed boulder drop with a shower of bonus gems.</p>
+          <p data-i18n="k076">Watch how each creature moves. Drop a boulder at the right time and some of them turn into gems.</p>
         </div>
 
         <div class="creatures-grid">
-          <!-- 1. Firefly / Cinder Beetle -->
           <article class="creature-card">
-            <div class="creature-card-top">
-              <div class="creature-art" aria-hidden="true">
-                <svg viewBox="0 0 96 96" width="76" height="76">
-                  <circle cx="48" cy="48" r="38" fill="#ff8a2a" opacity=".16"/>
-                  <path d="M36 22 C28 10, 20 14, 24 22 M60 22 C68 10, 76 14, 72 22" fill="none" stroke="#ffd36a" stroke-width="3" stroke-linecap="round"/>
-                  <ellipse cx="48" cy="50" rx="22" ry="26" fill="#2b1519" stroke="#172936" stroke-width="3"/>
-                  <ellipse cx="48" cy="52" rx="14" ry="18" fill="#ff8a2a"/>
-                  <ellipse cx="48" cy="52" rx="8" ry="11" fill="#ffd36a"/>
-                  <ellipse cx="48" cy="50" rx="4" ry="6" fill="#fffbe8"/>
-                  <path d="M48 26 L48 76 M26 44 L18 40 M26 56 L18 60 M70 44 L78 40 M70 56 L78 60 M48 76 L48 88" stroke="#172936" stroke-width="3.2" stroke-linecap="round"/>
-                  <circle cx="41" cy="28" r="3" fill="#fffbe8"/>
-                  <circle cx="55" cy="28" r="3" fill="#fffbe8"/>
-                </svg>
-              </div>
-              <span data-i18n="k077" class="creature-badge">LEFT-WALL PATROL</span>
+            <img class="creature-art" src="assets/cinder-beetle.svg" width="280" height="144" loading="lazy" decoding="async" alt="">
+            <div class="creature-copy">
+              <span data-i18n="k077" class="specimen-label">Left-wall patrol</span>
+              <h4 data-i18n="k078">Cinder Beetle <span>(Firefly)</span></h4>
+              <p data-i18n="k079">Its dark shell covers an ember-colored core. It hugs the left wall and explodes across a 3×3 area if it touches Milo or a falling rock.</p>
+              <p data-i18n="k080" class="creature-rule">Keep your distance</p>
             </div>
-            <h4 data-i18n="k078">Cinder Beetle <span>(Firefly)</span></h4>
-            <p data-i18n="k079">Armored in a spiked dark shell with a pulsing ember core. It hugs the left wall of any passage and detonates in a fiery 3×3 blast on contact with Milo or a falling rock.</p>
-            <span data-i18n="k080" class="creature-rule">⚡ Explosive hazard &bull; Keep your distance</span>
           </article>
 
-          <!-- 2. Butterfly / Prism Moth -->
           <article class="creature-card">
-            <div class="creature-card-top">
-              <div class="creature-art" aria-hidden="true">
-                <svg viewBox="0 0 96 96" width="76" height="76">
-                  <circle cx="48" cy="48" r="38" fill="#5be9c7" opacity=".15"/>
-                  <path d="M44 26 Q34 12 26 18 M52 26 Q62 12 70 18" fill="none" stroke="#5be9c7" stroke-width="2.6" stroke-linecap="round"/>
-                  <path d="M46 44 L16 24 L12 48 L30 60 Z" fill="#b9a1ff" stroke="#172936" stroke-width="2.8" stroke-linejoin="round"/>
-                  <path d="M50 44 L80 24 L84 48 L66 60 Z" fill="#b9a1ff" stroke="#172936" stroke-width="2.8" stroke-linejoin="round"/>
-                  <path d="M46 50 L22 58 L28 76 L44 66 Z" fill="#7f6ae0" stroke="#172936" stroke-width="2.8" stroke-linejoin="round"/>
-                  <path d="M50 50 L74 58 L68 76 L52 66 Z" fill="#7f6ae0" stroke="#172936" stroke-width="2.8" stroke-linejoin="round"/>
-                  <polygon points="28,36 36,42 26,48 20,40" fill="#5be9c7"/>
-                  <polygon points="68,36 60,42 70,48 76,40" fill="#5be9c7"/>
-                  <ellipse cx="48" cy="50" rx="5" ry="20" fill="#1d1220" stroke="#5be9c7" stroke-width="1.8"/>
-                </svg>
-              </div>
-              <span data-i18n="k081" class="creature-badge">GEM BEARER</span>
+            <img class="creature-art" src="assets/prism-moth.svg" width="280" height="144" loading="lazy" decoding="async" alt="">
+            <div class="creature-copy">
+              <span data-i18n="k081" class="specimen-label">Right-wall patrol</span>
+              <h4 data-i18n="k082">Prism Moth <span>(Butterfly)</span></h4>
+              <p data-i18n="k083">It follows the right wall on faceted violet and turquoise wings. A falling boulder turns it into collectible gems.</p>
+              <p data-i18n="k084" class="creature-rule">Drops a 3×3 cluster of gems when crushed</p>
             </div>
-            <h4 data-i18n="k082">Prism Moth <span>(Butterfly)</span></h4>
-            <p data-i18n="k083">Flutters along the right-hand wall on broad, gem-faceted violet and turquoise wings. Crush a Prism Moth beneath a falling boulder to crystallize the blast into collectible gems!</p>
-            <span data-i18n="k084" class="creature-rule">💎 Drops a 3×3 cluster of gems when crushed</span>
           </article>
 
-          <!-- 3. Living Amoeba & Magic Wall -->
           <article class="creature-card">
-            <div class="creature-card-top">
-              <div class="creature-art" aria-hidden="true">
-                <svg viewBox="0 0 96 96" width="76" height="76">
-                  <circle cx="48" cy="48" r="38" fill="#4ade80" opacity=".14"/>
-                  <path d="M26 52 C18 36, 30 20, 46 24 C60 18, 78 30, 74 48 C80 64, 64 78, 48 72 C32 78, 18 66, 26 52 Z" fill="#2ea866" stroke="#172936" stroke-width="3"/>
-                  <circle cx="38" cy="42" r="7" fill="#7bf1a8" opacity=".8"/>
-                  <circle cx="58" cy="46" r="5" fill="#7bf1a8" opacity=".8"/>
-                  <circle cx="46" cy="58" r="6" fill="#a7f3d0" opacity=".85"/>
-                  <polygon points="68,18 78,28 68,38 58,28" fill="#c084fc" stroke="#172936" stroke-width="2.4"/>
-                </svg>
-              </div>
-              <span data-i18n="k085" class="creature-badge">CAVE ALCHEMY</span>
+            <img class="creature-art" src="assets/amoeba-wall.svg" width="280" height="144" loading="lazy" decoding="async" alt="">
+            <div class="creature-copy">
+              <span data-i18n="k085" class="specimen-label">Cave alchemy</span>
+              <h4 data-i18n="k086">Living Amoeba &amp; Magic Wall</h4>
+              <p data-i18n="k087">Amoeba colonies spread through open tiles. Enclose them so they turn into gems, or drop stones through a purple Magic Wall to turn them into treasure.</p>
+              <p data-i18n="k088" class="creature-rule">Enclose amoebas with boulders</p>
             </div>
-            <h4 data-i18n="k086">Living Amoeba &amp; Magic Wall</h4>
-            <p data-i18n="k087">Green amoeba colonies slowly spread through open tiles—hem them in with boulders so they suffocate and crystallize into gems! Or drop stones through purple Magic Walls to transmute rock into treasure.</p>
-            <span data-i18n="k088" class="creature-rule">🧪 Enclose amoebas to transform them into gems</span>
           </article>
 
         </div>
       </div>
     </section>
 
-    <!-- SECTION 03: 1-DAY FREE TRIAL & PAID FULL VERSION WITH 215 CAVE MAPS -->
-    <section class="section-width section-padding edition-section fade-section" id="edition" aria-labelledby="edition-title">
+    <section class="section-width section-padding edition-section" id="edition" aria-labelledby="edition-title" tabindex="-1">
       <div class="section-heading">
         <div>
-          <p data-i18n="k101" class="eyebrow">04 / MICROSOFT STORE EDITION &amp; TRIAL</p>
-          <h2 data-i18n="k102" id="edition-title">1-day free trial.<br><em>215 caves in the full game.</em></h2>
+          <p data-i18n="k101" class="eyebrow">04 / Microsoft Store</p>
+          <h2 data-i18n="k102" id="edition-title">Try Gemrift for a day</h2>
         </div>
-        <p data-i18n="k103">Download Gemrift directly from the Microsoft Store and jump straight into the caves.<br>Enjoy a full day of free exploration, then unlock the paid version to keep the adventure going forever.</p>
+        <p data-i18n="k103">The Windows trial is free for one day. If you buy the full game, your saved progress carries over.</p>
       </div>
 
       <div class="edition-grid">
         <article class="edition-card edition-trial">
-          <span data-i18n="k104" class="edition-pill">START FREE TODAY</span>
-          <h3 data-i18n="k105">1-Day Free Trial</h3>
+          <h3 data-i18n="k105">1-day free trial</h3>
           <p data-i18n="k106" class="edition-lead">Experience Milo Coppercap's underground puzzle adventure on Windows 10 &amp; 11 with zero upfront cost.</p>
           <ul class="edition-list">
-            <li data-i18n="k107"><strong>1 full day of trial play</strong> installed cleanly via the Microsoft Store</li>
+            <li data-i18n="k107"><strong>One day of play</strong> through the Microsoft Store</li>
             <li data-i18n="k108"><strong>Instant access</strong> to authentic cave physics, creatures, and keyboard/gamepad controls</li>
             <li data-i18n="k109"><strong>Free live preview resolutions</strong> (Levels 1–20) using the built-in <em>"Show me resolution"</em> bulb</li>
             <li data-i18n="k110"><strong>Automatic local save progress</strong> that carries straight into the paid edition</li>
           </ul>
-          <a data-i18n="k111" class="button button-outline" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US"><span class="ms-icon" aria-hidden="true">⊞</span> Start 1-Day Free Trial</a>
+          <a data-i18n="k111" class="button button-outline has-store" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Start free trial</a>
         </article>
 
         <article class="edition-card edition-full">
-          <span data-i18n="k112" class="edition-pill edition-pill-accent">AVAILABLE AFTER 1-DAY TRIAL &bull; OR UNLOCK ANYTIME</span>
-          <h3 data-i18n="k113">Paid Full Version &mdash; 215 Cave Maps</h3>
-          <p data-i18n="k114" class="edition-lead">After your 1-day trial, upgrade to the paid full version to own the entire <strong>215-cave campaign</strong> permanently.</p>
+          <h3 data-i18n="k113">Full game</h3>
+          <p data-i18n="k114" class="edition-lead">A one-time purchase gives you the entire <strong>215-cave campaign</strong>.</p>
           <ul class="edition-list">
             <li data-i18n="k115"><strong>All 215 hand-crafted cave maps</strong> preserved and tuned for modern high-DPI displays</li>
             <li data-i18n="k116">Junior / Senior / Principal / Expert / Distinguished. Pace and time settings vary; enemy counts, types, starting positions and source cave layouts stay unchanged.</li>
             <li data-i18n="k117">Levels 1-20 are free. From level 21 onward, an active full-game Microsoft Store license and two failures on the same cave unlock every cave&#x27;s resolution, including cleared caves.</li>
             <li data-i18n="k118"><strong>100% offline-friendly local play</strong> with no subscriptions, ads, or microtransactions</li>
           </ul>
-          <a data-i18n="k119" class="button" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US"><span class="ms-icon" aria-hidden="true">⊞</span> Get Gemrift on Microsoft Store <span aria-hidden="true">↗</span></a>
+          <a data-i18n="k119" class="button has-store" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Get the full game</a>
         </article>
       </div>
     </section>
 
-    <section class="section-width section-padding gameplay fade-section" id="gameplay" aria-labelledby="gameplay-title">
-      <div class="section-heading"><div><p data-i18n="k120" class="eyebrow">05 / STRAIGHT FROM THE CAVES</p><h2 data-i18n="k121" id="gameplay-title">Less talk.<br><em>More treasure.</em></h2></div><p data-i18n="k122">No cinematic sleight of hand.<br>Just Milo Coppercap doing what he does best across 215 caves.<br>This is real Gemrift gameplay.</p></div>
+    <section class="section-width section-padding gameplay" id="gameplay" aria-labelledby="gameplay-title" tabindex="-1">
+      <div class="section-heading"><div><p data-i18n="k120" class="eyebrow">05 / Gameplay</p><h2 data-i18n="k121" id="gameplay-title">Inside Hasty Allotment Plaza</h2></div><p data-i18n="k122">Watch Milo collect gems and work around falling boulders in an 18-second clip from the Windows game.</p></div>
       <div class="gameplay-grid">
         <button data-i18n-attr="aria-label:k018" class="gameplay-main" type="button" data-watch aria-label="Watch Gemrift gameplay">
-          <img data-i18n-attr="alt:k019" src="assets/gameplay-cavern.jpg" alt="Gemrift — Hasty Allotment Plaza; Gems / Time / Score" width="1920" height="1080" loading="lazy" decoding="async">
-          <span data-i18n="k123" class="media-topline"><span>IN-GAME FOOTAGE &bull; 215 CAVES</span><span>01 / 03</span></span>
-          <span class="big-play" aria-hidden="true">▶</span>
-          <span data-i18n="k124" class="media-bottom"><span><strong>One more gem. One more move.</strong><span>Step inside Hasty Allotment Plaza</span></span><span class="media-arrow" aria-hidden="true">↗</span></span>
+          <span class="media-preview"><img src="assets/gameplay-cavern.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="big-play" aria-hidden="true"></span></span>
+          <span class="media-caption"><span data-i18n="k045">Watch gameplay</span><bdi class="figure-index">0:18</bdi></span>
         </button>
         <div class="gameplay-side">
-          <figure><img data-i18n-attr="alt:k020" src="assets/gameplay-roost.jpg" alt="Gemrift — Mini map; Gems / Time / Score" width="960" height="640" loading="lazy" decoding="async"><figcaption data-i18n="k125"><span>Mini map</span><span>02 / 03</span></figcaption></figure>
-          <figure><img data-i18n-attr="alt:k021" src="assets/gameplay-allotment.jpg" alt="Gemrift — Hasty Allotment Plaza; Gems" width="1920" height="1080" loading="lazy" decoding="async"><figcaption data-i18n="k126"><span>Hasty Allotment Plaza</span><span>03 / 03</span></figcaption></figure>
+          <figure><img data-i18n-attr="alt:k020" src="assets/gameplay-roost.jpg" alt="Gemrift — Mini map; Gems / Time / Score" width="960" height="640" loading="lazy" decoding="async"><figcaption data-i18n="k125">Mini map</figcaption></figure>
+          <figure><img data-i18n-attr="alt:k021" src="assets/gameplay-allotment.jpg" alt="Gemrift — Hasty Allotment Plaza; Gems" width="1920" height="1080" loading="lazy" decoding="async"><figcaption data-i18n="k126">Hasty Allotment Plaza</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="closing section-width fade-section">
-      <div class="closing-gem-bg" aria-hidden="true"></div>
-      <img src="assets/gem.svg" alt="" width="48" height="52" loading="lazy">
-      <p data-i18n="k127" class="eyebrow">215 CAVES DOWN HERE &bull; 1-DAY FREE TRIAL</p>
-      <h2 data-i18n="k128">Ready to dig in with<br><em>Milo Coppercap?</em></h2>
-      <p data-i18n="k129">Try Gemrift free for 1 day on the Microsoft Store, then unlock the paid full version with all 215 cave maps.</p>
-      <div class="closing-actions">
-        <a data-i18n="k044" class="button" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US"><span class="ms-icon" aria-hidden="true">⊞</span> Install from Microsoft Store <span aria-hidden="true">↗</span></a>
-        <button data-i18n="k130" class="button button-outline" type="button" data-watch>Watch Gameplay Clip <span aria-hidden="true">▶</span></button>
+    <section class="closing section-width" aria-labelledby="closing-title">
+      <div class="closing-copy">
+        <p data-i18n="k105" class="eyebrow">1-day free trial</p>
+        <h2 data-i18n="k128" id="closing-title">Take Milo underground</h2>
+        <p data-i18n="k129">Try Gemrift on Windows. The full game includes all 215 caves.</p>
       </div>
-      <span data-i18n="k131" class="release-note">Microsoft Store Direct Link: <code>https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US</code></span>
+      <div class="closing-actions">
+        <a data-i18n="k044" class="button has-store" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Get Gemrift</a>
+        <button data-i18n="k045" class="button button-outline has-play" type="button" data-watch>Watch gameplay</button>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer section-width">
-    <a data-i18n-attr="aria-label:k004" class="wordmark" href="./" aria-label="Gemrift home"><img src="assets/gem.svg" width="24" height="26" alt="">gemrift<span class="wordmark-dot">.</span></a>
-    <p data-i18n="k132">© 2026 Bulent Ozkir. Featuring Milo Coppercap &amp; 215 underground caves.</p>
+    <a data-i18n-attr="aria-label:k004" class="wordmark" href="./" aria-label="Gemrift home"><img src="assets/gem.svg" width="20" height="22" alt="">Gemrift</a>
+    <p data-i18n="k132">© 2026 Bulent Ozkir</p>
     <div class="footer-links">
-      <a data-i18n="k133" class="text-link" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Microsoft Store <span aria-hidden="true">↗</span></a>
-      <a data-i18n="k134" class="text-link" href="support.html">Support <span aria-hidden="true">↗</span></a>
-      <a data-i18n="k135" class="text-link" href="privacy.html">Privacy <span aria-hidden="true">↗</span></a>
-      <a data-i18n="k136" class="text-link" href="copyright.html">Copyright <span aria-hidden="true">↗</span></a>
-      <a data-i18n="k137" class="text-link" href="#main">Back to the surface <span aria-hidden="true">↑</span></a>
+      <a data-i18n="k133" class="text-link" href="https://apps.microsoft.com/detail/9p3qhcnq5sl3?hl=en-US&amp;gl=US">Microsoft Store</a>
+      <a data-i18n="k134" class="text-link" href="support.html">Support</a>
+      <a data-i18n="k135" class="text-link" href="privacy.html">Privacy</a>
+      <a data-i18n="k136" class="text-link" href="copyright.html">Copyright</a>
+      <a data-i18n="k137" class="text-link" href="#main">Back to the surface</a>
     </div>
   </footer>
 
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
   <dialog id="gameplay-dialog" aria-labelledby="video-title">
-    <div class="dialog-heading"><h2 data-i18n="k138" id="video-title">A glimpse beneath the surface</h2><button data-i18n-attr="aria-label:k022" class="close-dialog" type="button" aria-label="Close gameplay video">×</button></div>
+    <div class="dialog-heading"><h2 data-i18n="k138" id="video-title">Gemrift gameplay</h2><button data-i18n-attr="aria-label:k022" class="icon-button close-dialog" type="button" aria-label="Close gameplay video" autofocus></button></div>
     <video controls playsinline preload="none" width="1920" height="1080" poster="assets/gameplay-cavern.jpg"><source src="assets/gemrift-gameplay.mp4" type="video/mp4">Your browser doesn't support embedded video. <a data-i18n="k139" href="assets/gemrift-gameplay.mp4">Download the gameplay clip.</a></video>
     <p data-i18n="k140">An 18-second peek at Gemrift. Actual in-game footage from the 215-cave campaign.</p>
     <p data-i18n="k141" id="video-error" role="status" hidden>The video couldn't load. <a href="assets/gemrift-gameplay.mp4">Open the gameplay clip directly.</a></p>

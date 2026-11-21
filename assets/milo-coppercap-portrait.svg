@@ -107,9 +107,4 @@
     <circle cx="195" cy="152" r="3" fill="#fed28a" stroke="none"/>
     <circle cx="324" cy="146" r="3" fill="#fed28a" stroke="none"/>
   </g>
-  <g fill="#b8fff0">
-    <path d="m127 266 4 9 9 3-9 4-4 9-3-9-9-4 9-3Z"/>
-    <circle cx="144" cy="292" r="3"/>
-    <circle cx="243" cy="112" r="2"/>
-  </g>
 </svg>

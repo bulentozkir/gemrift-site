@@ -129,6 +129,7 @@
     }
     const select = document.getElementById("lang-select");
     if (select) {
+      select.replaceChildren();
       languages.forEach((l) => {
         const o = document.createElement("option");
         o.value = l.code;
@@ -140,9 +141,7 @@
     const initial = pickLanguage();
     if (initial === FALLBACK) {
       strings = english;
-      syncSeoUrls(FALLBACK);
-      if (select) select.value = FALLBACK;
-      document.dispatchEvent(new CustomEvent("gemrift:lang", { detail: FALLBACK }));
+      apply(FALLBACK);
     } else {
       await setLanguage(initial, false);
     }

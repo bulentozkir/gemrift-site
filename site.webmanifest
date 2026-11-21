@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1a24",
-  "theme_color": "#0b1a24",
+  "background_color": "#101a20",
+  "theme_color": "#101a20",
   "lang": "en",
   "categories": ["games", "puzzle", "entertainment"],
   "icons": [
