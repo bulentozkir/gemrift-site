@@ -76,13 +76,23 @@ playback. The optimized gameplay clip and authentic captures are included in
 
 - **Multilingual indexing:** The build renders all five pages in 30 languages,
   including titles, descriptions, content, and structured data. Each page has
-  a self-referencing canonical and reciprocal `hreflang` links. English keeps
-  the existing URLs; other languages use directories such as `/de/` and
-  `/pt-br/`. Legacy `?lang=de` links forward in the browser to the new URL.
+  a self-referencing canonical and reciprocal `hreflang` links in both `<head>`
+  and `sitemap.xml` (`xhtml:link`). English keeps the existing URLs; other
+  languages use directories such as `/de/` and `/pt-br/`. Legacy `?lang=de`
+  links forward in the browser to the new URL.
+- **GDash heritage & structured data:** `index.html` and [copyright.html](./copyright.html)
+  document Gemrift's 215 classic cave layouts preserved from the MIT-licensed
+  [GDash collection](https://github.com/meonwax/gdash) (fork of Czirkos Zoltan's
+  [GDash](https://bitbucket.org/czirkoszoltan/gdash)) and its Boulder Dash /
+  Emerald Mine cave-mining physics tradition. Localized Schema.org JSON-LD
+  publishes `WebSite`, `WebPage`, `VideoGame` / `SoftwareApplication` (including
+  `isBasedOn` for GDash and Godot Engine, localized `keywords`, `featureList`,
+  and `character`), and `FAQPage` matching the expandable field-guide entries.
 - **Video and images:** The trailer has a [watch page](./gameplay.html) with a
   visible native player and `VideoObject` structured data. The generated
-  sitemap lists canonical pages, gameplay images, and the trailer watch URLs.
-  The 404 page is not indexed and is not in the sitemap.
+  sitemap lists canonical pages, reciprocal `hreflang` alternates, gameplay
+  images, and the trailer watch URLs. The 404 page is not indexed and is not in
+  the sitemap.
 - **After publishing:** Submit the
   [sitemap](https://bulentozkir.github.io/gemrift-site/sitemap.xml) in Google
   Search Console. Inspect the homepage, a translated URL, and the trailer

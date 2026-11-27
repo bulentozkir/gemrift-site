@@ -1,7 +1,7 @@
 {
-  "name": "Gemrift — Milo Coppercap Cave Puzzle Adventure",
+  "name": "Gemrift — Cave-Mining Puzzle Adventure (215 GDash Caves)",
   "short_name": "Gemrift",
-  "description": "Join Milo Coppercap across 215 hand-crafted underground cave puzzle maps on Windows 10 & 11.",
+  "description": "Boulder Dash-inspired cave-mining puzzle game starring Milo Coppercap across 215 classic GDash caves on Windows 10 & 11.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -14,12 +14,20 @@ SITE_URL = "https://bulentozkir.github.io/gemrift-site/"
 PAGES = ("index.html", "gameplay.html", "support.html", "privacy.html", "copyright.html")
 SHARED = ("styles.css", "i18n.js", "script.js", "milo.js", "support.js", "site.webmanifest")
 BREADCRUMBS = {"gameplay.html": "k029", "support.html": "k030", "privacy.html": "k163", "copyright.html": "k136"}
+FAQ_ITEMS = (
+    ("ux.difficultyTitle", "ux.difficultyBody"),
+    ("ux.miniMapTitle", "ux.miniMapBody"),
+    ("ux.solutionsTitle", "ux.solutionsBody"),
+    ("ux.gdashTitle", "ux.gdashBody"),
+)
 HOME_IMAGES = (
-    "explorer-scene.jpg", "gameplay-cavern.jpg", "gameplay-roost.jpg", "gameplay-allotment.jpg", "milo-poses.png",
+    "explorer-scene.jpg", "gameplay-cavern.jpg", "gameplay-roost.jpg",
+    "gameplay-allotment.jpg", "explorer-ingame.png", "milo-poses.png",
 )
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMAGE = "http://www.google.com/schemas/sitemap-image/1.1"
 VIDEO = "http://www.google.com/schemas/sitemap-video/1.1"
+XHTML = "http://www.w3.org/1999/xhtml"
 
 
 def route(code, page):
@@ -93,6 +101,10 @@ class LocalizedPage(HtmlWriter):
         if key not in self.catalog:
             raise ValueError(f"{self.page} [{self.code}]: missing translation {key}")
         return self.catalog[key]
+
+    def plain_text(self, key):
+        raw = re.sub(r"<br\s*/?>", " ", self.message(key))
+        return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", raw))).strip()
 
     def options(self):
         start = "." if self.code == "en" else self.code.lower()
@@ -184,46 +196,80 @@ class LocalizedPage(HtmlWriter):
 
     def localize_schema(self, data):
         trailer_id = SITE_URL + route(self.code, "gameplay.html") + "#trailer"
+        webpage_id = self.canonical + "#webpage"
         for node in data["@graph"]:
             kind = node["@type"]
             types = (kind,) if isinstance(kind, str) else kind
             if "WebSite" in types or "VideoGame" in types:
                 node["inLanguage"] = [lang["code"] for lang in self.languages]
             if "VideoGame" in types:
-                node.update(mainEntityOfPage=self.canonical, description=self.description, trailer={"@id": trailer_id})
+                node.update(
+                    mainEntityOfPage=self.canonical,
+                    description=self.description,
+                    keywords=unescape(self.message("seo.keywords")),
+                    trailer={"@id": trailer_id},
+                    featureList=[unescape(self.message(f"seo.feature{i}")) for i in range(1, 6)],
+                )
+                node["character"]["description"] = self.plain_text("k070")
+                for source in node.get("isBasedOn", ()):
+                    if source.get("name") == "GDash":
+                        source["description"] = unescape(self.message("seo.gdashDesc"))
                 for screenshot, key in zip(node["screenshot"], ("k010", "k020", "k021")):
                     screenshot["caption"] = unescape(self.message(key))
             elif kind in ("WebPage", "ContactPage"):
                 node.update(url=self.canonical, name=self.title, description=self.description, inLanguage=self.code)
-                node["@id"] = self.canonical + "#webpage"
+                node["@id"] = webpage_id
                 if self.page == "gameplay.html":
                     node["mainEntity"] = {"@id": trailer_id}
+            elif kind == "FAQPage":
+                node.update(
+                    inLanguage=self.code,
+                    isPartOf={"@id": webpage_id},
+                    mainEntity=[
+                        {
+                            "@type": "Question",
+                            "name": self.plain_text(question_key),
+                            "acceptedAnswer": {"@type": "Answer", "text": self.plain_text(answer_key)},
+                        }
+                        for question_key, answer_key in FAQ_ITEMS
+                    ],
+                )
+                node["@id"] = self.canonical + "#faq"
             elif kind == "BreadcrumbList":
                 node["@id"] = self.canonical + "#breadcrumb"
                 home, current = node["itemListElement"]
                 home["item"] = SITE_URL + route(self.code, "index.html")
                 current.update(name=unescape(self.message(BREADCRUMBS[self.page])), item=self.canonical)
             elif kind == "VideoObject":
-                node.update(name=self.title, description=self.description, mainEntityOfPage=self.canonical)
+                node.update(
+                    name=self.title,
+                    description=self.description,
+                    mainEntityOfPage=self.canonical,
+                    embedUrl=self.canonical,
+                    inLanguage=self.code,
+                )
                 node["@id"] = trailer_id
                 self.video = node
         return data
 
 
-def write_sitemap(output, pages):
-    for prefix, namespace in (("", SITEMAP), ("image", IMAGE), ("video", VIDEO)):
+def write_sitemap(output, pages, languages):
+    for prefix, namespace in (("", SITEMAP), ("image", IMAGE), ("video", VIDEO), ("xhtml", XHTML)):
         ET.register_namespace(prefix, namespace)
 
-    def element(parent, namespace, name, text=None):
-        node = ET.SubElement(parent, f"{{{namespace}}}{name}")
+    def element(parent, namespace, name, text=None, **attrib):
+        node = ET.SubElement(parent, f"{{{namespace}}}{name}", attrib)
         node.text = text
         return node
 
     urlset = ET.Element(f"{{{SITEMAP}}}urlset")
-    for path, video in pages:
+    for page, path, video in pages:
         entry = element(urlset, SITEMAP, "url")
         element(entry, SITEMAP, "loc", SITE_URL + path)
-        if not path or path.endswith("/"):
+        for code in ("x-default", *(lang["code"] for lang in languages)):
+            alt_url = SITE_URL + route("en" if code == "x-default" else code, page)
+            element(entry, XHTML, "link", rel="alternate", hreflang=code, href=alt_url)
+        if page == "index.html":
             for filename in HOME_IMAGES:
                 image = element(entry, IMAGE, "image")
                 element(image, IMAGE, "loc", SITE_URL + "assets/" + filename)
@@ -261,12 +307,12 @@ def build(output):
             destination = output / (path + "index.html" if page == "index.html" else path)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text("".join(renderer.parts), encoding="utf-8")
-            pages.append((path, renderer.video))
+            pages.append((page, path, renderer.video))
 
     for name in (*SHARED, "404.html", "robots.txt"):
         shutil.copyfile(ROOT / name, output / name)
     shutil.copytree(ROOT / "assets", output / "assets", dirs_exist_ok=True)
-    write_sitemap(output, pages)
+    write_sitemap(output, pages, languages)
     (output / ".nojekyll").touch()
     return len(pages)
 

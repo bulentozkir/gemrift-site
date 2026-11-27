@@ -496,7 +496,7 @@ dialog a { text-decoration: underline; text-underline-offset: .18em; }
 .legal-card code { direction: ltr; overflow-wrap: anywhere; }
 .legal-card ul { padding-inline-start: 1.25rem; }
 .legal-card li + li { margin-block-start: .5rem; }
-.legal-card a:not(.button):not(.text-link) { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.experience-guide a, .legal-card a:not(.button):not(.text-link) { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .legal-actions { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
 .support-note { padding: .875rem 1rem; background: var(--surface); border-inline-start: 2px solid var(--control-line); font-size: .9375rem; }
 .support-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; margin-block-start: 1.5rem; }
